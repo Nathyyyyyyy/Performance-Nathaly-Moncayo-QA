@@ -1,0 +1,200 @@
+================================================================================
+REPORTE DE RESULTADOS - PRUEBA DE CARGA SERVICIO DE LOGIN
+================================================================================
+
+Proyecto:              Prueba de Carga - Endpoint /auth/login
+Herramienta:           K6 v0.49.0 +
+Fecha de Ejecucion:    [dd/mm/yyyy hh:mm]
+Ejecutado Por:         [Nombre del Analista]
+Ambiente Testeado:     https://fakestoreapi.com/auth/login
+
+
+CONFIGURACION DE LA PRUEBA
+==========================
+
+CSV Utilizado:         data/users_valid.csv
+Tasa de Transacciones: 20 TPS
+Duracion:              1 minuto (60 segundos)
+Usuarios Virtuales:    50 pre-asignados, maximo 100
+Graceful Stop:         0s (ejecucion estricta)
+Endpoint:              POST https://fakestoreapi.com/auth/login
+
+
+RESULTADOS DE RENDIMIENTO
+=========================
+
+LATENCIA:
+
+  Promedio (avg):           [_____ ms]
+  Mediana (p50):            [_____ ms]
+  Percentil 90 (p90):       [_____ ms]
+  Percentil 95 (p95):       [_____ ms] (Umbral: < 1500ms)
+  Percentil 99 (p99):       [_____ ms]
+  Minimo (min):             [_____ ms]
+  Maximo (max):             [_____ ms]
+
+EVALUACION DE LATENCIA:    [ ] CUMPLE [ ] NO CUMPLE
+
+
+DISPONIBILIDAD:
+
+  Total de Peticiones:      [_____]
+  Peticiones Exitosas:      [_____]
+  Peticiones Fallidas:      [_____]
+  Tasa de Error HTTP:       [_____ %] (Umbral: < 3%)
+  Datos Recibidos:          [_____ MB]
+  Datos Enviados:           [_____ KB]
+
+EVALUACION DE DISPONIBILIDAD: [ ] CUMPLE [ ] NO CUMPLE
+
+
+TRANSACCIONES:
+
+  Iteraciones Completadas:  [_____]
+  Iteraciones Interrumpidas:[_____]
+  TPS Promedio Alcanzado:   [_____ TPS]
+  Duracion Actual:          [_____ segundos]
+
+EVALUACION DE TPS:        [ ] CUMPLE [ ] NO CUMPLE
+
+
+VALIDACIONES (CHECKS):
+
+  Status Aceptado (200/201): [_____] [ _____ %]
+  Token Presente (200/201):  [_____] [ _____ %]
+  Latencia < 1.5s:           [_____] [ _____ %]
+
+
+ANALISIS Y OBSERVACIONES
+=========================
+
+Latencia:
+  - Comportamiento observado: _________________________________
+  - Picos identificados: ____________________________________
+  - Tendencia durante la prueba: ____________________________
+
+Disponibilidad:
+  - Tasa de error observada: ___________________________________
+  - Errores frecuentes (si existen): ___________________________
+  - Estabilidad del servicio: _________________________________
+
+Carga:
+  - Eficiencia de recursos: __________________________________
+  - VUs utilizados: __________________________________________
+  - Cuellos de botella identificados: _________________________
+
+Comportamiento General:
+  - El servicio mantuvo estabilidad bajo carga: SI / NO
+  - Se observaron rate limiting (429): SI / NO
+  - Se observaron fallos de conexion: SI / NO
+
+
+HALLAZGOS PRINCIPALES
+====================
+
+1. Hallazgo sobre Códigos de Estado
+  - Aunque las instrucciones sugerían un flujo estándar, se identificó que el endpoint /auth/login de fakestoreapi retorna un código de estado HTTP 201 (Created) tras una autenticación exitosa, en lugar del HTTP 200 (OK) habitual. El script de pruebas fue ajustado para validar ambos códigos como éxito (200/201), alineándose con buenas prácticas REST cuando una sesión se crea vía POST
+  Impacto: MENOR
+  Evidencia: Adjuntar extracto de summary.html mostrando status 201 y checks=100%.
+
+2. [Descripción de hallazgo adicional]
+  Impacto: CRITICO / MAYOR / MENOR
+  Evidencia: ________________________________________________________
+
+3. [Observaciones adicionales]
+
+
+CUMPLIMIENTO DE CRITERIOS
+==========================
+
+Criterio 1: Alcanzar 20 TPS o superior
+  Estado: [ ] CUMPLE [ ] NO CUMPLE
+  Valor Alcanzado: [_____ TPS]
+  Comentario: ________________________________________________________
+
+Criterio 2: Percentil 95 < 1.5 segundos
+  Estado: [ ] CUMPLE [ ] NO CUMPLE
+  Valor Alcanzado: [_____ ms]
+  Comentario: ________________________________________________________
+
+Criterio 3: Tasa de Error < 3%
+  Estado: [ ] CUMPLE [ ] NO CUMPLE
+  Valor Alcanzado: [_____ %]
+  Comentario: ________________________________________________________
+
+Criterio 4: Parametrizacion desde CSV
+  Estado: [ ] CUMPLE [ ] NO CUMPLE
+  Comentario: ________________________________________________________
+
+
+RECOMENDACIONES
+================
+
+Para Ambiente de Produccion:
+
+1. [Recomendacion especifica basada en hallazgos]
+   Prioridad: ALTA / MEDIA / BAJA
+   Acciones sugeridas: __________________________________________
+
+2. [Recomendacion especifica basada en hallazgos]
+   Prioridad: ALTA / MEDIA / BAJA
+   Acciones sugeridas: __________________________________________
+
+3. [Cambios en configuracion o arquitectura sugeridos]
+   Prioridad: ALTA / MEDIA / BAJA
+   Acciones sugeridas: __________________________________________
+
+
+PRUEBAS FUTURAS SUGERIDAS
+==========================
+
+1. Ampliar duracion a 5 minutos para validar estabilidad prolongada
+2. Aumentar TPS a 50 para evaluar limite maximo del servicio
+3. Ejecutar con CSV completo (users.csv) para evaluar manejo de fallos
+4. Medir variabilidad en diferentes horarios del dia
+5. Implementar monitoreo de recursos (CPU, memoria) en el servidor
+
+
+CONCLUSION GENERAL
+==================
+
+[Resumen ejecutivo de los resultados obtenidos]
+
+En base a los criterios de aceptacion establecidos, el servicio de login:
+
+[ ] APROBADO - Cumple todos los criterios de rendimiento y disponibilidad.
+[ ] APROBADO CON OBSERVACIONES - Cumple criterios pero requiere mejoras.
+[ ] NO APROBADO - No cumple uno o mas criterios criticos.
+
+
+Observaciones Finales:
+
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+
+
+Archivos de Soporte
+===================
+
+Reportes Generados:
+  - summary.json: Datos completos para analisis posterior
+  - summary.html: Graficos y estadisticas visuales
+
+Reproducibilidad:
+Para reproducir exactamente esta prueba, ejecute:
+
+  k6 run -e CSV_FILE=data/users_valid.csv login_test.js
+
+Los parametros ambientales exactos utilizados:
+  CSV_FILE: data/users_valid.csv
+  TPS: 20
+  DURATION: 1m
+  VUS: 50
+  MAX_VUS: 100
+
+================================================================================
+Plantilla de Reporte - Prueba de Carga K6
+Elaborado por: Nathaly Moncayo
+Actualizado: Enero 2026
+================================================================================
